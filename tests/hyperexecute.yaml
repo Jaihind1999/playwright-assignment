@@ -1,0 +1,30 @@
+version: "0.1"
+
+pre:
+  - npm ci
+  - npx playwright install
+
+cacheKey: '{{ checksum "package-lock.json" }}'
+cacheDirectories:
+  - node_modules
+
+env:
+  BASE_URL: "https://www.lambdatest.com/selenium-playground"
+  PLAYWRIGHT_HEADLESS: "true"
+
+secrets:
+  - LT_USERNAME
+  - LT_ACCESS_KEY
+
+testSuites:
+  - npx playwright test --project=chrome-windows
+  - npx playwright test --project=firefox-linux
+
+uploadArtefacts:
+  - name: playwright-report
+    path:
+      - playwright-report/**
+      - test-results/**
+      - videos/**
+      - screenshots/**
+      - logs/**

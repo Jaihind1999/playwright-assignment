@@ -1,0 +1,4 @@
+tasks:
+  - name: Setup & Run Playwright
+    init: npm install
+    command: npx playwright test
